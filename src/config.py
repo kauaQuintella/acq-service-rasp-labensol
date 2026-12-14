@@ -1,4 +1,5 @@
 """Configuração do serviço via variáveis de ambiente / .env (pydantic-settings)."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,6 +8,7 @@ from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 RAIZ = Path(__file__).resolve().parent.parent
+
 
 class Configuracao(BaseSettings):
     """Todas as variáveis de configuração do serviço.
@@ -69,8 +71,8 @@ class Configuracao(BaseSettings):
     @field_validator("db_path", mode="after")
     @classmethod
     def _db_path_absoluto(cls, v: Path) -> Path:
-        
-        return v if v.is_absolute() else (RAIZ / v).resolve()   
+
+        return v if v.is_absolute() else (RAIZ / v).resolve()
 
     @field_validator("log_level", mode="before")
     @classmethod

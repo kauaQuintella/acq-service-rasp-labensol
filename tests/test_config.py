@@ -10,6 +10,7 @@ def test_le_o_env(tmp_path, monkeypatch):
     assert c.log_level == "DEBUG"
     assert c.visa_timeout_ms == 1500
 
+
 def test_db_path_relativo_parte_da_raiz():
     c = Configuracao(db_path="./data/x.db")
     assert c.db_path == RAIZ / "data" / "x.db"

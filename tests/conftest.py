@@ -3,6 +3,7 @@
 - banco_temp: engine SQLite em memória com PRAGMAs e tabelas criadas.
 - sessao: sessão de banco de dados dentro de uma transação (rollback automático).
 """
+
 from __future__ import annotations
 
 import pytest

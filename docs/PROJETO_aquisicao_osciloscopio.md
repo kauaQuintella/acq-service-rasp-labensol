@@ -369,12 +369,13 @@ SQLite com WAL. PRAGMAs **por conexão**, configurados em um evento de conexão 
 ```python
 from sqlalchemy import event
 
+
 @event.listens_for(engine, "connect")
 def _pragmas(dbapi_conn, _):
     cur = dbapi_conn.cursor()
     cur.execute("PRAGMA journal_mode=WAL")
     cur.execute("PRAGMA synchronous=NORMAL")
-    cur.execute("PRAGMA foreign_keys=ON")   # sem isto, ON DELETE CASCADE não funciona
+    cur.execute("PRAGMA foreign_keys=ON")  # sem isto, ON DELETE CASCADE não funciona
     cur.execute("PRAGMA busy_timeout=5000")
     cur.close()
 ```

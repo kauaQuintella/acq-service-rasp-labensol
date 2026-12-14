@@ -3,6 +3,7 @@
 Verifica que os PRAGMAs corretos são aplicados a cada nova conexão.
 Critério de aceite da Fase 0: este arquivo deve passar com 'pytest'.
 """
+
 from __future__ import annotations
 
 import pytest
@@ -91,13 +92,12 @@ class TestEsquema:
                     "WHERE type='index' AND name='uma_ativa'"
                 )
             )
-            assert resultado.fetchone() is not None, (
-                "Índice 'uma_ativa' não encontrado"
-            )
+            assert resultado.fetchone() is not None, "Índice 'uma_ativa' não encontrado"
 
     def test_indice_uma_ativa_e_parcial(self, engine_temp):
         with engine_temp.connect() as conn:
-            ddl = conn.execute(text(
-                "SELECT sql FROM sqlite_master WHERE name='uma_ativa'")).scalar()
+            ddl = conn.execute(
+                text("SELECT sql FROM sqlite_master WHERE name='uma_ativa'")
+            ).scalar()
         assert "em_andamento" in ddl
         assert "UNIQUE" in ddl.upper()

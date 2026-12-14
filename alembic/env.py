@@ -3,6 +3,7 @@
 Importa os modelos SQLAlchemy para que o autogenerate detecte as tabelas.
 Lê a URL do banco de src.config para manter uma única fonte de verdade.
 """
+
 from __future__ import annotations
 
 import sys
@@ -13,12 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+from alembic import context
+from src.config import cfg
+
 # Importar Base para que o autogenerate veja todas as tabelas.
-from src.models import Base  # noqa: E402
-from src.config import cfg   # noqa: E402
+from src.models import Base
 
 # Configuração do logging do alembic.ini
 config = context.config

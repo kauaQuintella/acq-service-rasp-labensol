@@ -5,9 +5,10 @@ PRAGMAs de conexão (WAL, foreign_keys, ...) ficam na criação do engine.
 
 Requer Python 3.10+ e SQLAlchemy 2.0+.
 """
+
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
 
 from sqlalchemy import (
     JSON,
@@ -44,7 +45,7 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
     # str -> TEXT e float -> REAL, como no esquema original.
-    type_annotation_map = {
+    type_annotation_map: ClassVar[dict] = {
         str: Text,
         float: REAL,
     }
@@ -212,9 +213,7 @@ class Medida(Base):
     segmento_id: Mapped[int] = mapped_column(
         ForeignKey("segmentos.id", ondelete="CASCADE")
     )
-    serie_id: Mapped[int] = mapped_column(
-        ForeignKey("series.id", ondelete="CASCADE")
-    )
+    serie_id: Mapped[int] = mapped_column(ForeignKey("series.id", ondelete="CASCADE"))
     ciclo: Mapped[int]  # continua entre segmentos
     ts_utc_ms: Mapped[int]
     t_exp_s: Mapped[float]  # deslocamento do segmento + tempo no segmento
