@@ -68,6 +68,9 @@ coverage.xml
 # Databases (if using local SQLite for development)
 *.db
 *.sqlite3
+*.db-wal
+*.db-shm
+data/
 
 # Docker (Optional - un-comment if you don't want to commit these)
 # .dockerignore
@@ -75,3 +78,4 @@ coverage.xml
 # Obsidian Files
 docs/.obsidian
 docs/.trash
+docs/spikes

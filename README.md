@@ -1,6 +1,6 @@
 # acquisition service oscilloscope
 
-**Responsibilities:** Connect and configure the oscilloscope, run measurement cycles, record data to SQLite, generate an optional mirror CSV, log events, and respond to commands. It has no knowledge of HTTP or web browsers.
+**Responsibilities:** Connect and configure the oscilloscope, run measurement cycles, record data to SQLite, generate an optional mirror CSV, log events, and respond to commands. It has no knowledge of HTTP or web browsers. Python 3.12.3.
 
 ## Internal Components
 

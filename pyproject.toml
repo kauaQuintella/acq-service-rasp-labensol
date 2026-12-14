@@ -1,0 +1,34 @@
+[project]
+name = "acq-service-rasp-labensol"
+version = "0.1.0"
+description = "Serviço de aquisição de medidas de osciloscópio (Raspberry Pi + Tektronix TDS 2024C)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Kauã de Quintella Paes Oliveira" }
+]
+dependencies = [
+    "pyvisa>=1.14",
+    "pyvisa-py>=0.7",
+    "pyusb>=1.2",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyzmq>=26.0",
+    "fastapi>=0.111",
+    "uvicorn>=0.30",
+    "pytest>=8.0",
+    "python-dotenv>=1.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
