@@ -1,0 +1,8 @@
+Migrações de banco de dados gerenciadas pelo Alembic.
+
+Comandos úteis:
+  alembic upgrade head      # aplica todas as migrações pendentes
+  alembic downgrade base    # desfaz todas as migrações
+  alembic revision --autogenerate -m "descrição"  # gera nova migração
+  alembic history           # lista o histórico de migrações
+  alembic current           # mostra a revisão atual do banco
